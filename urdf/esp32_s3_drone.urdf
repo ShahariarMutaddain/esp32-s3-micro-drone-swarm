@@ -1,0 +1,527 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="esp32_s3_micro_drone">
+  <!-- ESP32-S3 N16R8 Micro Quadcopter (118.8 mm diagonal wheelbase, 1S 600mAh LiPo) | REP-103: +X Forward, +Y Left, +Z Up | Motor spin (viewed from +Z): FL=CW (0 0 -1), FR=CCW (0 0 1), RL=CCW (0 0 1), RR=CW (0 0 -1) | Total mass: 0.07726 kg (77.26 g) -->
+  <material name="chassis">
+    <color rgba="0.200 0.220 0.260 1.000" />
+  </material>
+  <material name="esp32_s3_devkit">
+    <color rgba="0.120 0.160 0.240 1.000" />
+  </material>
+  <material name="mpu6050_gy521">
+    <color rgba="0.080 0.300 0.680 1.000" />
+  </material>
+  <material name="lipo_battery_1s">
+    <color rgba="0.760 0.780 0.810 1.000" />
+  </material>
+  <material name="bjt">
+    <color rgba="0.080 0.440 0.220 1.000" />
+  </material>
+  <material name="motor_cw">
+    <color rgba="0.760 0.240 0.220 1.000" />
+  </material>
+  <material name="motor_ccw">
+    <color rgba="0.340 0.380 0.440 1.000" />
+  </material>
+  <material name="prop_front">
+    <color rgba="0.950 0.420 0.080 1.000" />
+  </material>
+  <material name="prop_rear">
+    <color rgba="0.100 0.720 0.780 1.000" />
+  </material>
+  <link name="base_footprint" />
+  <joint name="base_footprint_to_chassis" type="fixed">
+    <parent link="base_footprint" />
+    <child link="chassis_link" />
+    <origin xyz="0.000000 0.000000 0.015500" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="chassis_link">
+    <inertial>
+      <origin xyz="0.000255 -0.000001 0.001043" rpy="0 0 0" />
+      <mass value="0.018762" />
+      <inertia ixx="1.447976633e-05" ixy="1.430449850e-11" ixz="3.792298776e-08" iyy="1.606436364e-05" iyz="-3.623686376e-10" izz="2.976071053e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/chassis.stl" scale="1 1 1" />
+      </geometry>
+      <material name="chassis" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/chassis.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="esp32_s3_link">
+    <inertial>
+      <origin xyz="0.002731 0.000025 0.001461" rpy="0 0 0" />
+      <mass value="0.010500" />
+      <inertia ixx="5.544172149e-07" ixy="3.331975391e-09" ixz="-4.000381875e-08" iyy="4.321483765e-06" iyz="-1.540321273e-10" izz="4.835814682e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esp32_s3_devkit.stl" scale="1 1 1" />
+      </geometry>
+      <material name="esp32_s3_devkit" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.002000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06274 0.0254 0.0055" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="esp32_s3_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="esp32_s3_link" />
+    <origin xyz="0.000000 0.000000 0.010500" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="mpu6050_link">
+    <inertial>
+      <origin xyz="0.000002 -0.000890 0.001003" rpy="0 0 0" />
+      <mass value="0.002100" />
+      <inertia ixx="4.901882233e-08" ixy="-1.080834954e-11" ixz="-4.511185280e-12" iyy="7.462790296e-08" iyz="1.858535634e-09" izz="1.216997303e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/mpu6050_gy521.stl" scale="1 1 1" />
+      </geometry>
+      <material name="mpu6050_gy521" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.001600" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0212 0.0164 0.0032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mpu6050_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="mpu6050_link" />
+    <origin xyz="0.000000 0.000000 0.004500" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="imu_link" />
+  <joint name="imu_sensor_joint" type="fixed">
+    <parent link="mpu6050_link" />
+    <child link="imu_link" />
+    <origin xyz="0.000000 0.000000 0.002050" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="battery_link">
+    <inertial>
+      <origin xyz="-0.000226 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.014500" />
+      <inertia ixx="8.353184240e-07" ixy="1.035929762e-18" ixz="3.231744026e-24" iyy="2.513525744e-06" iyz="9.577967398e-25" izz="3.157179075e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/lipo_battery_1s.stl" scale="1 1 1" />
+      </geometry>
+      <material name="lipo_battery_1s" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.044 0.025 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="battery_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="battery_link" />
+    <origin xyz="0.000000 0.000000 -0.005000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="bjt_fl_link">
+    <inertial>
+      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
+      <mass value="0.002200" />
+      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bjt_fl.stl" scale="1 1 1" />
+      </geometry>
+      <material name="bjt" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.0106 0.0074" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bjt_fl_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="bjt_fl_link" />
+    <origin xyz="0.011600 0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="bjt_fr_link">
+    <inertial>
+      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
+      <mass value="0.002200" />
+      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bjt_fr.stl" scale="1 1 1" />
+      </geometry>
+      <material name="bjt" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.0106 0.0074" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bjt_fr_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="bjt_fr_link" />
+    <origin xyz="0.011600 -0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="bjt_rl_link">
+    <inertial>
+      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
+      <mass value="0.002200" />
+      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bjt_rl.stl" scale="1 1 1" />
+      </geometry>
+      <material name="bjt" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.0106 0.0074" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bjt_rl_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="bjt_rl_link" />
+    <origin xyz="-0.011600 0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="bjt_rr_link">
+    <inertial>
+      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
+      <mass value="0.002200" />
+      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bjt_rr.stl" scale="1 1 1" />
+      </geometry>
+      <material name="bjt" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0176 0.0106 0.0074" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bjt_rr_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="bjt_rr_link" />
+    <origin xyz="-0.011600 -0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="motor_fl_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.010078" rpy="0 0 0" />
+      <mass value="0.005200" />
+      <inertia ixx="2.015355805e-07" ixy="-0.000000000e+00" ixz="-8.217340815e-17" iyy="2.015676500e-07" iyz="-6.888988430e-25" izz="4.633528150e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/motor_fl_cw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="motor_cw" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.010000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.00425" length="0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor_fl_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="motor_fl_link" />
+    <origin xyz="0.042000 0.042000 -0.004000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="prop_fl_link">
+    <inertial>
+      <origin xyz="0.000001 -0.000000 0.000083" rpy="0 0 0" />
+      <mass value="0.000450" />
+      <inertia ixx="1.728264092e-09" ixy="-5.592362768e-12" ixz="3.149751641e-13" iyy="7.774753583e-08" iyz="-2.181060108e-14" izz="7.859807087e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/prop_fl_cw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_front" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0275" length="0.0032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotor_fl_joint" type="continuous">
+    <parent link="motor_fl_link" />
+    <child link="prop_fl_link" />
+    <origin xyz="0.000000 0.000000 0.023300" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.008" velocity="3200.0" />
+    <dynamics damping="1.0e-6" friction="1.0e-7" />
+  </joint>
+  <transmission name="rotor_fl_transmission">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="rotor_fl_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="rotor_fl_joint_motor">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <link name="motor_fr_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.010078" rpy="0 0 0" />
+      <mass value="0.005200" />
+      <inertia ixx="2.015355805e-07" ixy="-0.000000000e+00" ixz="-8.217340815e-17" iyy="2.015676500e-07" iyz="-6.888988430e-25" izz="4.633528150e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/motor_fr_ccw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="motor_ccw" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.010000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.00425" length="0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor_fr_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="motor_fr_link" />
+    <origin xyz="0.042000 -0.042000 -0.004000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="prop_fr_link">
+    <inertial>
+      <origin xyz="-0.000003 0.000001 0.000085" rpy="0 0 0" />
+      <mass value="0.000450" />
+      <inertia ixx="1.725321540e-09" ixy="-3.773909598e-11" ixz="-1.440442740e-12" iyy="7.770131937e-08" iyz="3.655720773e-13" izz="7.855227572e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/prop_fr_ccw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_front" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0275" length="0.0032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotor_fr_joint" type="continuous">
+    <parent link="motor_fr_link" />
+    <child link="prop_fr_link" />
+    <origin xyz="0.000000 0.000000 0.023300" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="0.008" velocity="3200.0" />
+    <dynamics damping="1.0e-6" friction="1.0e-7" />
+  </joint>
+  <transmission name="rotor_fr_transmission">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="rotor_fr_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="rotor_fr_joint_motor">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <link name="motor_rl_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.010078" rpy="0 0 0" />
+      <mass value="0.005200" />
+      <inertia ixx="2.015355805e-07" ixy="-0.000000000e+00" ixz="-8.217340815e-17" iyy="2.015676500e-07" iyz="-6.888988430e-25" izz="4.633528150e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/motor_rl_ccw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="motor_ccw" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.010000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.00425" length="0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor_rl_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="motor_rl_link" />
+    <origin xyz="-0.042000 0.042000 -0.004000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="prop_rl_link">
+    <inertial>
+      <origin xyz="-0.000003 0.000001 0.000085" rpy="0 0 0" />
+      <mass value="0.000450" />
+      <inertia ixx="1.725321540e-09" ixy="-3.773909598e-11" ixz="-1.440442740e-12" iyy="7.770131937e-08" iyz="3.655720773e-13" izz="7.855227572e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/prop_rl_ccw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_rear" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0275" length="0.0032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotor_rl_joint" type="continuous">
+    <parent link="motor_rl_link" />
+    <child link="prop_rl_link" />
+    <origin xyz="0.000000 0.000000 0.023300" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="0.008" velocity="3200.0" />
+    <dynamics damping="1.0e-6" friction="1.0e-7" />
+  </joint>
+  <transmission name="rotor_rl_transmission">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="rotor_rl_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="rotor_rl_joint_motor">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <link name="motor_rr_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.010078" rpy="0 0 0" />
+      <mass value="0.005200" />
+      <inertia ixx="2.015355805e-07" ixy="-0.000000000e+00" ixz="-8.217340815e-17" iyy="2.015676500e-07" iyz="-6.888988430e-25" izz="4.633528150e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/motor_rr_cw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="motor_cw" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.010000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.00425" length="0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor_rr_joint" type="fixed">
+    <parent link="chassis_link" />
+    <child link="motor_rr_link" />
+    <origin xyz="-0.042000 -0.042000 -0.004000" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="prop_rr_link">
+    <inertial>
+      <origin xyz="0.000001 -0.000000 0.000083" rpy="0 0 0" />
+      <mass value="0.000450" />
+      <inertia ixx="1.728264092e-09" ixy="-5.592362768e-12" ixz="3.149751641e-13" iyy="7.774753583e-08" iyz="-2.181060108e-14" izz="7.859807087e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/prop_rr_cw.stl" scale="1 1 1" />
+      </geometry>
+      <material name="prop_rear" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0275" length="0.0032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotor_rr_joint" type="continuous">
+    <parent link="motor_rr_link" />
+    <child link="prop_rr_link" />
+    <origin xyz="0.000000 0.000000 0.023300" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit effort="0.008" velocity="3200.0" />
+    <dynamics damping="1.0e-6" friction="1.0e-7" />
+  </joint>
+  <transmission name="rotor_rr_transmission">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="rotor_rr_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="rotor_rr_joint_motor">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <ros2_control name="ESP32DroneMotors" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    <joint name="rotor_fl_joint">
+      <command_interface name="velocity">
+        <param name="min">0.0</param>
+        <param name="max">3200.0</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rotor_fr_joint">
+      <command_interface name="velocity">
+        <param name="min">0.0</param>
+        <param name="max">3200.0</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rotor_rl_joint">
+      <command_interface name="velocity">
+        <param name="min">0.0</param>
+        <param name="max">3200.0</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rotor_rr_joint">
+      <command_interface name="velocity">
+        <param name="min">0.0</param>
+        <param name="max">3200.0</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+</robot>
