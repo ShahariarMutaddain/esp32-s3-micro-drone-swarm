@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.mm.stl
+.DS_Store
+*.log
+review/
