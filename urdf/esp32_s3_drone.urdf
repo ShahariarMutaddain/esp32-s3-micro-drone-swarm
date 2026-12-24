@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot name="esp32_s3_micro_drone">
-  <!-- ESP32-S3 N16R8 Micro Quadcopter (118.8 mm diagonal wheelbase, 1S 600mAh LiPo) | REP-103: +X Forward, +Y Left, +Z Up | Motor spin (viewed from +Z): FL=CW (0 0 -1), FR=CCW (0 0 1), RL=CCW (0 0 1), RR=CW (0 0 -1) | Total mass: 0.06776 kg (67.76 g) -->
+  <!-- ESP32-S3 N16R8 Micro Quadcopter (118.8 mm diagonal wheelbase, 1S 600mAh LiPo) | REP-103: +X Forward, +Y Left, +Z Up | Motor spin (viewed from +Z): FL=CW (0 0 -1), FR=CCW (0 0 1), RL=CCW (0 0 1), RR=CW (0 0 -1) | Total mass: 0.05978 kg (59.78 g) -->
   <material name="chassis">
     <color rgba="0.200 0.220 0.260 1.000" />
   </material>
@@ -13,8 +13,8 @@
   <material name="lipo_battery_1s">
     <color rgba="0.760 0.780 0.810 1.000" />
   </material>
-  <material name="bjt">
-    <color rgba="0.080 0.440 0.220 1.000" />
+  <material name="bd135">
+    <color rgba="0.140 0.140 0.170 1.000" />
   </material>
   <material name="motor_cw">
     <color rgba="0.760 0.240 0.220 1.000" />
@@ -36,9 +36,9 @@
   </joint>
   <link name="chassis_link">
     <inertial>
-      <origin xyz="0.000265 -0.000001 0.000897" rpy="0 0 0" />
-      <mass value="0.018060" />
-      <inertia ixx="1.307814366e-05" ixy="-9.011290727e-12" ixz="3.723583438e-08" iyy="1.474929555e-05" iyz="-3.196947446e-10" izz="2.709767186e-05" />
+      <origin xyz="0.000287 -0.000001 0.000862" rpy="0 0 0" />
+      <mass value="0.016679" />
+      <inertia ixx="1.239062936e-05" ixy="-9.427749401e-12" ixz="3.706731952e-08" iyy="1.449466310e-05" iyz="-3.190333043e-10" izz="2.615780805e-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -135,105 +135,105 @@
     <child link="battery_link" />
     <origin xyz="0.000000 0.000000 -0.005000" rpy="0.000000 0.000000 0.000000" />
   </joint>
-  <link name="bjt_fl_link">
+  <link name="bd135_fl_link">
     <inertial>
-      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
-      <mass value="0.002200" />
-      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+      <origin xyz="0.002300 0.000000 0.001500" rpy="0 0 0" />
+      <mass value="0.000550" />
+      <inertia ixx="3.201000189e-09" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="1.128233322e-08" iyz="0.000000000e+00" izz="1.365833340e-08" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/bjt_fl.stl" scale="1 1 1" />
+        <mesh filename="meshes/bd135_fl.stl" scale="1 1 1" />
       </geometry>
-      <material name="bjt" />
+      <material name="bd135" />
     </visual>
     <collision>
-      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <origin xyz="0.000000 0.000000 0.001500" rpy="0 0 0" />
       <geometry>
-        <box size="0.0176 0.0106 0.0074" />
+        <box size="0.0108 0.0078 0.0030" />
       </geometry>
     </collision>
   </link>
-  <joint name="bjt_fl_joint" type="fixed">
+  <joint name="bd135_fl_joint" type="fixed">
     <parent link="chassis_link" />
-    <child link="bjt_fl_link" />
-    <origin xyz="0.011600 0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+    <child link="bd135_fl_link" />
+    <origin xyz="0.011500 0.019500 0.002500" rpy="0.000000 0.000000 0.000000" />
   </joint>
-  <link name="bjt_fr_link">
+  <link name="bd135_fr_link">
     <inertial>
-      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
-      <mass value="0.002200" />
-      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+      <origin xyz="0.002300 0.000000 0.001500" rpy="0 0 0" />
+      <mass value="0.000550" />
+      <inertia ixx="3.201000189e-09" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="1.128233322e-08" iyz="0.000000000e+00" izz="1.365833340e-08" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/bjt_fr.stl" scale="1 1 1" />
+        <mesh filename="meshes/bd135_fr.stl" scale="1 1 1" />
       </geometry>
-      <material name="bjt" />
+      <material name="bd135" />
     </visual>
     <collision>
-      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <origin xyz="0.000000 0.000000 0.001500" rpy="0 0 0" />
       <geometry>
-        <box size="0.0176 0.0106 0.0074" />
+        <box size="0.0108 0.0078 0.0030" />
       </geometry>
     </collision>
   </link>
-  <joint name="bjt_fr_joint" type="fixed">
+  <joint name="bd135_fr_joint" type="fixed">
     <parent link="chassis_link" />
-    <child link="bjt_fr_link" />
-    <origin xyz="0.011600 -0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+    <child link="bd135_fr_link" />
+    <origin xyz="0.011500 -0.019500 0.002500" rpy="0.000000 0.000000 0.000000" />
   </joint>
-  <link name="bjt_rl_link">
+  <link name="bd135_rl_link">
     <inertial>
-      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
-      <mass value="0.002200" />
-      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+      <origin xyz="0.002300 0.000000 0.001500" rpy="0 0 0" />
+      <mass value="0.000550" />
+      <inertia ixx="3.201000189e-09" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="1.128233322e-08" iyz="0.000000000e+00" izz="1.365833340e-08" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/bjt_rl.stl" scale="1 1 1" />
+        <mesh filename="meshes/bd135_rl.stl" scale="1 1 1" />
       </geometry>
-      <material name="bjt" />
+      <material name="bd135" />
     </visual>
     <collision>
-      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <origin xyz="0.000000 0.000000 0.001500" rpy="0 0 0" />
       <geometry>
-        <box size="0.0176 0.0106 0.0074" />
+        <box size="0.0108 0.0078 0.0030" />
       </geometry>
     </collision>
   </link>
-  <joint name="bjt_rl_joint" type="fixed">
+  <joint name="bd135_rl_joint" type="fixed">
     <parent link="chassis_link" />
-    <child link="bjt_rl_link" />
-    <origin xyz="-0.011600 0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+    <child link="bd135_rl_link" />
+    <origin xyz="-0.011500 0.019500 0.002500" rpy="0.000000 0.000000 3.141593" />
   </joint>
-  <link name="bjt_rr_link">
+  <link name="bd135_rr_link">
     <inertial>
-      <origin xyz="0.000000 -0.000000 0.003690" rpy="0 0 0" />
-      <mass value="0.002200" />
-      <inertia ixx="3.058447660e-08" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="6.677447357e-08" iyz="0.000000000e+00" izz="7.738866846e-08" />
+      <origin xyz="0.002300 0.000000 0.001500" rpy="0 0 0" />
+      <mass value="0.000550" />
+      <inertia ixx="3.201000189e-09" ixy="0.000000000e+00" ixz="0.000000000e+00" iyy="1.128233322e-08" iyz="0.000000000e+00" izz="1.365833340e-08" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/bjt_rr.stl" scale="1 1 1" />
+        <mesh filename="meshes/bd135_rr.stl" scale="1 1 1" />
       </geometry>
-      <material name="bjt" />
+      <material name="bd135" />
     </visual>
     <collision>
-      <origin xyz="0.000000 0.000000 0.003700" rpy="0 0 0" />
+      <origin xyz="0.000000 0.000000 0.001500" rpy="0 0 0" />
       <geometry>
-        <box size="0.0176 0.0106 0.0074" />
+        <box size="0.0108 0.0078 0.0030" />
       </geometry>
     </collision>
   </link>
-  <joint name="bjt_rr_joint" type="fixed">
+  <joint name="bd135_rr_joint" type="fixed">
     <parent link="chassis_link" />
-    <child link="bjt_rr_link" />
-    <origin xyz="-0.011600 -0.019800 0.003000" rpy="0.000000 0.000000 0.000000" />
+    <child link="bd135_rr_link" />
+    <origin xyz="-0.011500 -0.019500 0.002500" rpy="0.000000 0.000000 3.141593" />
   </joint>
   <link name="motor_fl_link">
     <inertial>

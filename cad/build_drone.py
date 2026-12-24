@@ -145,19 +145,20 @@ IMU_HOLE_SPAN = 15.5
 IMU_HOLE_Y = 5.4
 IMU_HOLE_D = 3.0
 
-# 4x Low-side NPN BJT Darlington driver channel modules (BD135 TO-126 + SS8050/2N2222A TO-92)
-MOS_L = 17.6
-MOS_W = 10.6
-MOS_T = 1.6
-MOS_STAND_H = 0.5
-MOS_Z_BOT = DECK_TOP + MOS_STAND_H  # 3.0 mm
-MOS_Z_TOP = MOS_Z_BOT + MOS_T       # 4.6 mm
-DRIVER_PREFIX = "bjt"
+# 4x Standalone bare BD135 (TO-126 / SOT-32) NPN transistors (45V 1.5A)
+MOS_L = 10.8        # exact TO-126 body length
+MOS_W = 7.8         # exact TO-126 body width
+MOS_T = 3.0         # exact TO-126 total thickness (0.4 plate + 2.6 epoxy)
+MOS_STAND_H = 0.0   # mounts flat directly onto chassis wing shelf for cooling & bolt-down
+MOS_Z_BOT = DECK_TOP  # 2.5 mm
+MOS_Z_TOP = MOS_Z_BOT + MOS_T  # 5.5 mm
+BD_HOLE_OFFSET = -1.6  # Ø3.2 mm tab hole offset along local -X
+DRIVER_PREFIX = "bd135"
 MOSFET_POSITIONS = {
-    "fl": (+11.6, +19.8),
-    "fr": (+11.6, -19.8),
-    "rl": (-11.6, +19.8),
-    "rr": (-11.6, -19.8),
+    "fl": (+11.5, +19.5),
+    "fr": (+11.5, -19.5),
+    "rl": (-11.5, +19.5),
+    "rr": (-11.5, -19.5),
 }
 
 # ESP32-S3-DevKitC-1 N16R8
@@ -225,15 +226,12 @@ def build_chassis():
             RectangleRounded(SPINE_L, SPINE_W, radius=4.0)
         extrude(amount=DECK_T)
 
-        # --- 4 BJT Driver Wing Shelves ---
+        # --- 4 Slim Bare-BD135 (TO-126) Mounting Wing Shelves ---
         for ch, (mx, my) in MOSFET_POSITIONS.items():
-            sy = my
-            sx = mx
             with BuildSketch(Plane.XY.offset(DECK_Z0)):
-                # Shelf spans cleanly from spine edge into wing for 17.6 x 10.6 mm BD139/SS8050 PCB
-                shelf_y_center = (math.copysign(12.0, my) + math.copysign(26.8, my)) / 2.0
-                shelf_h = abs(26.8 - 12.0)
-                with Locations((sx, shelf_y_center)):
+                shelf_y_center = (math.copysign(12.0, my) + math.copysign(24.8, my)) / 2.0
+                shelf_h = abs(24.8 - 12.0)
+                with Locations((mx, shelf_y_center)):
                     RectangleRounded(MOS_L + 3.2, shelf_h, radius=2.2)
             extrude(amount=DECK_T)
 
@@ -261,10 +259,10 @@ def build_chassis():
                     RectangleRounded(length, ARM_RIB_W, radius=ARM_RIB_W * 0.4, rotation=ang)
             extrude(amount=ARM_RIB_H + 0.05)
 
-        # --- 4 Small diagonal bridge ribs from BJT shelf to spine/arm root ---
+        # --- 4 Small diagonal bridge ribs from BD135 shelf to spine/arm root ---
         for ch, (mx, my) in MOSFET_POSITIONS.items():
-            p1 = (math.copysign(20.6, mx), math.copysign(24.0, my))
-            p2 = (math.copysign(27.5, mx), math.copysign(19.0, my))
+            p1 = (math.copysign(17.8, mx), math.copysign(23.0, my))
+            p2 = (math.copysign(26.5, mx), math.copysign(18.0, my))
             dx, dy = p2[0] - p1[0], p2[1] - p1[1]
             length = math.hypot(dx, dy)
             ang = math.degrees(math.atan2(dy, dx))
@@ -397,26 +395,28 @@ def build_chassis():
                     Circle(2.0)
             extrude(amount=IMU_STANDOFF_H)
 
-        # --- 4 MOSFET Module Bays (corner stand pads + retention nubs) ---
+        # --- 4 Bare BD135 (TO-126) Clip-In Pockets + M3 Bolt-Down Holes ---
         for ch, (mx, my) in MOSFET_POSITIONS.items():
-            # 4 tiny raised stand pads under PCB corners
-            for dx in (-MOS_L / 2.0 + 1.3, +MOS_L / 2.0 - 1.3):
-                for dy in (-MOS_W / 2.0 + 1.2, +MOS_W / 2.0 - 1.2):
-                    with BuildSketch(Plane.XY.offset(DECK_TOP)):
-                        with Locations((mx + dx, my + dy)):
-                            RectangleRounded(2.0, 2.0, radius=0.4)
-                    extrude(amount=MOS_STAND_H)
-            # Low outer edge retention nubs (0.25 mm gap around 12x9 PCB)
-            nub_h = 1.6
-            for dx in (-MOS_L / 2.0 - 0.75, +MOS_L / 2.0 + 0.75):
-                with BuildSketch(Plane.XY.offset(DECK_TOP)):
-                    with Locations((mx + dx, my)):
-                        RectangleRounded(1.0, 3.6, radius=0.35)
-                extrude(amount=nub_h)
+            # Front BD135s point leads +X (hole at -1.6); rear point -X (hole at +1.6)
+            lead_sign = 1.0 if mx > 0 else -1.0
+            hx = mx + lead_sign * BD_HOLE_OFFSET
+            # M3 tap pilot hole aligned with BD135's Ø3.2 mm tab hole
+            with BuildSketch(Plane.XY.offset(DECK_Z0 - 0.2)):
+                with Locations((hx, my)):
+                    Circle(1.3)
+            extrude(amount=DECK_T + 0.4, mode=Mode.SUBTRACT)
+
+            # Low retention nubs hugging body (0.25 mm clearance), open on lead exit side!
+            nub_h = 1.5
+            back_dx = -lead_sign * (MOS_L / 2.0 + 0.75)
+            with BuildSketch(Plane.XY.offset(DECK_TOP)):
+                with Locations((mx + back_dx, my)):
+                    RectangleRounded(1.0, 4.2, radius=0.35)
+            extrude(amount=nub_h)
             for dy in (-MOS_W / 2.0 - 0.75, +MOS_W / 2.0 + 0.75):
                 with BuildSketch(Plane.XY.offset(DECK_TOP)):
                     with Locations((mx, my + dy)):
-                        RectangleRounded(4.0, 1.0, radius=0.35)
+                        RectangleRounded(4.6, 1.0, radius=0.35)
                 extrude(amount=nub_h)
 
         # --- 4 ESP32-S3 Corner Snap-In Cradle Towers ---
@@ -682,115 +682,49 @@ def build_lipo_battery():
 
 
 # =============================================================================
-# 5. SINGLE LOW-SIDE NPN BJT TRANSISTOR DRIVER CHANNEL (BD135 + SS8050/2N2222A)
+# 5. STANDALONE BARE BD135 (TO-126 / SOT-32) NPN POWER TRANSISTOR
 # =============================================================================
 
 def build_mosfet_channel(channel_name):
     """
-    Compact 17.6 x 10.6 x 1.6 mm single-channel NPN BJT Darlington driver PCB:
-    - BD135 (TO-126 / SOT-32, 45V 1.5A) power NPN transistor lying flat (10.8 x 7.8 x 3.0 mm,
-      Ø3.2 mm heatsink tab hole, brushed metal back-plate, 3 flat-formed leads @ 2.29 mm pitch)
-    - SS8050 / 2N2222A (TO-92) pre-driver NPN transistor (D-body on 3 wire legs)
-    - SS14 / 1N5819 flyback Schottky diode
-    - Base current-limiting (100-220 ohm) + pull-down (10k ohm) resistors
-    - 2-pin motor output pads + 3-pin control pads (VCC, GND, PWM)
-    Local frame: centered at X=0, Y=0, bottom face Z=0.
+    Standalone bare BD135 (TO-126 / SOT-32) NPN transistor (45V V_CEO, 1.5A I_C):
+    - Body: 10.8 x 7.8 x 3.0 mm (0.4 mm brushed collector heatsink plate + 2.6 mm epoxy)
+    - Mounting tab hole: Ø3.2 mm centered at X = -1.6 mm
+    - 3 inline tinned leads (1: E, 2: C, 3: B) exiting +X face at 2.29 mm pitch (trimmed 4.6 mm)
+    Local frame: centered at body X=0, Y=0, bottom face Z=0.
     """
     parts = []
-    # Forest green FR-4 PCB
-    with BuildPart() as pcb:
+    # Brushed aluminum collector heatsink back-plate (Z in [0.0, 0.4])
+    with BuildPart() as plate:
         with BuildSketch(Plane.XY):
-            RectangleRounded(MOS_L, MOS_W, radius=0.6)
-        extrude(amount=MOS_T)
-    parts.append(make_colored(pcb.part, f"{channel_name}_pcb", (0.08, 0.44, 0.22, 1.0)))
-
-    # BD139 (TO-126) brushed metal collector/heatsink back-plate flush on PCB (X in [-8.0, +2.8])
-    bd_cx = -2.6
-    bd_l, bd_w = 10.8, 7.8
-    hole_x = bd_cx - 1.6  # near upper tab end (-4.2)
-    with BuildPart() as bd_plate:
-        with BuildSketch(Plane.XY.offset(MOS_T)):
-            with Locations((bd_cx, 0.0)):
-                RectangleRounded(bd_l, bd_w, radius=0.25)
+            RectangleRounded(MOS_L, MOS_W, radius=0.25)
         extrude(amount=0.4)
-        with BuildSketch(Plane.XY.offset(MOS_T - 0.1)):
-            with Locations((hole_x, 0.0)):
+        with BuildSketch(Plane.XY.offset(-0.1)):
+            with Locations((BD_HOLE_OFFSET, 0.0)):
                 Circle(1.6)
-        extrude(amount=0.7, mode=Mode.SUBTRACT)
-    parts.append(make_colored(bd_plate.part, f"{channel_name}_bd135_tab", (0.76, 0.79, 0.82, 1.0)))
+        extrude(amount=0.6, mode=Mode.SUBTRACT)
+    parts.append(make_colored(plate.part, f"{channel_name}_tab", (0.76, 0.79, 0.82, 1.0)))
 
-    # BD135 (TO-126) black molded epoxy body above plate (Z in [2.0, 4.6])
-    with BuildPart() as bd_body:
-        with BuildSketch(Plane.XY.offset(MOS_T + 0.4)):
-            with Locations((bd_cx, 0.0)):
-                RectangleRounded(bd_l, bd_w, radius=0.35)
+    # Black molded epoxy body above heatsink plate (Z in [0.4, 3.0])
+    with BuildPart() as body:
+        with BuildSketch(Plane.XY.offset(0.4)):
+            RectangleRounded(MOS_L, MOS_W, radius=0.35)
         extrude(amount=2.6)
-        with BuildSketch(Plane.XY.offset(MOS_T + 0.3)):
-            with Locations((hole_x, 0.0)):
+        with BuildSketch(Plane.XY.offset(0.3)):
+            with Locations((BD_HOLE_OFFSET, 0.0)):
                 Circle(1.6)
         extrude(amount=2.9, mode=Mode.SUBTRACT)
-    parts.append(make_colored(bd_body.part, f"{channel_name}_bd135_body", (0.12, 0.12, 0.14, 1.0)))
+    parts.append(make_colored(body.part, f"{channel_name}_body", (0.12, 0.12, 0.14, 1.0)))
 
-    # 3 flat-formed tinned E-C-B leads exiting +X edge of BD135 (X in [2.8, 3.8], pitch 2.29 mm)
-    with BuildPart() as bd_leads:
+    # 3 inline tinned E-C-B leads exiting +X edge (trimmed to 4.6 mm for compact drone wiring)
+    lead_len = 4.6
+    with BuildPart() as leads:
         for ly in (-2.29, 0.0, +2.29):
-            with BuildSketch(Plane.XY.offset(MOS_T)):
-                with Locations((3.3, ly)):
-                    Rectangle(1.0, 0.75)
+            with BuildSketch(Plane.XY.offset(0.95)):
+                with Locations((MOS_L / 2.0 + lead_len / 2.0, ly)):
+                    Rectangle(lead_len, 0.75)
             extrude(amount=0.5)
-    parts.append(make_colored(bd_leads.part, f"{channel_name}_bd135_leads", (0.78, 0.80, 0.82, 1.0)))
-
-    # SS8050 / 2N2222A (TO-92) D-shaped pre-driver transistor (tucked cleanly inside PCB corner)
-    t92_x, t92_y = 5.75, 2.00
-    with BuildPart() as t92_legs:
-        for dy in (-1.27, 0.0, +1.27):
-            with BuildSketch(Plane.XY.offset(MOS_T)):
-                with Locations((t92_x + 0.10, t92_y + dy)):
-                    Circle(0.24)
-            extrude(amount=1.2)
-    parts.append(make_colored(t92_legs.part, f"{channel_name}_to92_legs", (0.78, 0.80, 0.82, 1.0)))
-
-    with BuildPart() as t92_body:
-        with BuildSketch(Plane.XY.offset(MOS_T + 1.2)):
-            with Locations((t92_x, t92_y)):
-                Circle(2.15)
-            # Clip flat face on +X side so total depth is ~3.65 mm
-            with Locations((t92_x + 2.15, t92_y)):
-                Rectangle(1.30, 5.0, mode=Mode.SUBTRACT)
-        extrude(amount=4.58)
-    parts.append(make_colored(t92_body.part, f"{channel_name}_ss8050_body", (0.14, 0.14, 0.17, 1.0)))
-
-    # Flyback Schottky diode (SS14 / 1N5819 style)
-    with BuildPart() as diode:
-        with BuildSketch(Plane.XY.offset(MOS_T)):
-            with Locations((5.9, -1.6)):
-                RectangleRounded(3.0, 2.0, radius=0.2)
-        extrude(amount=1.4)
-    parts.append(make_colored(diode.part, f"{channel_name}_diode", (0.18, 0.18, 0.20, 1.0)))
-
-    # Base current-limit & pull-down resistors
-    with BuildPart() as res:
-        with BuildSketch(Plane.XY.offset(MOS_T)):
-            with Locations((4.8, -3.6)):
-                Rectangle(1.8, 1.0)
-            with Locations((7.1, -3.6)):
-                Rectangle(1.8, 1.0)
-        extrude(amount=0.65)
-    parts.append(make_colored(res.part, f"{channel_name}_res", (0.20, 0.28, 0.42, 1.0)))
-
-    # Gold motor output + control input solder pads
-    with BuildPart() as pads:
-        for px in (4.5, 6.2):
-            with BuildSketch(Plane.XY.offset(MOS_T)):
-                with Locations((px, -4.6)):
-                    Circle(0.50)
-            extrude(amount=0.28)
-        for px in (-6.6, -4.2, -1.8):
-            with BuildSketch(Plane.XY.offset(MOS_T)):
-                with Locations((px, -4.6)):
-                    Rectangle(1.1, 0.85)
-            extrude(amount=0.2)
-    parts.append(make_colored(pads.part, f"{channel_name}_pads", (0.88, 0.72, 0.24, 1.0)))
+    parts.append(make_colored(leads.part, f"{channel_name}_leads", (0.78, 0.80, 0.82, 1.0)))
 
     return Compound(label=channel_name, children=parts)
 
@@ -1014,15 +948,17 @@ def main():
     bat_pos = (0.0, 0.0, (BAT_Z_BOT + BAT_Z_TOP) / 2.0)  # -5.0 mm
     bat_world = bat_local.moved(Pos(*bat_pos))
 
-    print("Building 4x Low-Side NPN BJT transistor driver channels (BD135 + SS8050)...")
+    print("Building 4x standalone bare BD135 (TO-126) NPN transistors...")
     mosfets_local = {}
     mosfets_world = {}
     for ch, (mx, my) in MOSFET_POSITIONS.items():
         name = f"{DRIVER_PREFIX}_{ch}"
         m_loc = build_mosfet_channel(name)
         m_pos = (mx, my, MOS_Z_BOT)
-        mosfets_local[ch] = (name, m_loc, m_pos)
-        mosfets_world[ch] = m_loc.moved(Pos(*m_pos))
+        yaw = 0.0 if mx > 0 else 180.0
+        mosfets_local[ch] = (name, m_loc, m_pos, yaw)
+        w = m_loc.rotate(Axis.Z, yaw) if yaw != 0.0 else m_loc
+        mosfets_world[ch] = w.moved(Pos(*m_pos))
 
     print("Building 4x 720 (7x20 mm) coreless motors (FL/RR=CW, FR/RL=CCW)...")
     motors_local = {}
@@ -1054,12 +990,12 @@ def main():
     export_step(bat_local, str(STEP_DIR / "lipo_battery_1s.step"))
 
     mosfet_step_map = {
-        "fl": "bjt_ch1_fl.step",
-        "fr": "bjt_ch2_fr.step",
-        "rl": "bjt_ch3_rl.step",
-        "rr": "bjt_ch4_rr.step",
+        "fl": "bd135_ch1_fl.step",
+        "fr": "bd135_ch2_fr.step",
+        "rl": "bd135_ch3_rl.step",
+        "rr": "bd135_ch4_rr.step",
     }
-    for ch, (name, m_loc, _pos) in mosfets_local.items():
+    for ch, (name, m_loc, _pos, _yaw) in mosfets_local.items():
         export_step(m_loc, str(STEP_DIR / mosfet_step_map[ch]))
 
     for key, (name, mot_loc, _pos, spin) in motors_local.items():
@@ -1100,8 +1036,8 @@ def main():
         ("mpu6050_gy521", imu_local, 0.0021),
         ("lipo_battery_1s", bat_local, 0.0145),
     ]
-    for ch, (name, m_loc, _pos) in mosfets_local.items():
-        mesh_targets.append((name, m_loc, 0.0022))
+    for ch, (name, m_loc, _pos, _yaw) in mosfets_local.items():
+        mesh_targets.append((name, m_loc, 0.00055))
     for key, (name, mot_loc, _pos, spin) in motors_local.items():
         mesh_targets.append((name, mot_loc, 0.0030))
     for key, (name, pr_loc, _pos, spin) in props_local.items():
@@ -1128,7 +1064,10 @@ def main():
             "mpu6050_gy521": {"xyz_m": [p * 0.001 for p in imu_pos]},
             "lipo_battery_1s": {"xyz_m": [p * 0.001 for p in bat_pos]},
             **{
-                mosfets_local[ch][0]: {"xyz_m": [p * 0.001 for p in mosfets_local[ch][2]]}
+                mosfets_local[ch][0]: {
+                    "xyz_m": [p * 0.001 for p in mosfets_local[ch][2]],
+                    "yaw_deg": mosfets_local[ch][3],
+                }
                 for ch in MOSFET_POSITIONS
             },
         },

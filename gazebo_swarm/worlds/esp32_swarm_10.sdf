@@ -402,15 +402,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -458,7 +458,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -472,7 +472,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -486,7 +486,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -500,7 +500,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -513,22 +513,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -541,22 +541,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -569,22 +569,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -597,22 +597,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -654,7 +654,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -699,7 +699,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -724,7 +724,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -769,7 +769,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -794,7 +794,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -839,7 +839,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -864,7 +864,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -909,7 +909,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -924,34 +924,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -963,15 +963,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -1019,7 +1019,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -1033,7 +1033,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -1047,7 +1047,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -1061,7 +1061,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -1074,22 +1074,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -1102,22 +1102,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -1130,22 +1130,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -1158,22 +1158,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -1202,7 +1202,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -1247,7 +1247,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -1272,7 +1272,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -1317,7 +1317,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -1342,7 +1342,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -1387,7 +1387,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -1412,7 +1412,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -1457,7 +1457,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -1472,34 +1472,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -1511,15 +1511,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -1567,7 +1567,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -1581,7 +1581,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -1595,7 +1595,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -1609,7 +1609,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -1622,22 +1622,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -1650,22 +1650,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -1678,22 +1678,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -1706,22 +1706,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -1750,7 +1750,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -1795,7 +1795,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -1820,7 +1820,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -1865,7 +1865,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -1890,7 +1890,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -1935,7 +1935,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -1960,7 +1960,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -2005,7 +2005,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -2020,34 +2020,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -2059,15 +2059,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -2115,7 +2115,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -2129,7 +2129,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -2143,7 +2143,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -2157,7 +2157,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -2170,22 +2170,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -2198,22 +2198,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -2226,22 +2226,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -2254,22 +2254,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -2298,7 +2298,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -2343,7 +2343,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -2368,7 +2368,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -2413,7 +2413,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -2438,7 +2438,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -2483,7 +2483,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -2508,7 +2508,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -2553,7 +2553,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -2568,34 +2568,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -2607,15 +2607,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -2663,7 +2663,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -2677,7 +2677,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -2691,7 +2691,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -2705,7 +2705,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -2718,22 +2718,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -2746,22 +2746,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -2774,22 +2774,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -2802,22 +2802,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -2846,7 +2846,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -2891,7 +2891,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -2916,7 +2916,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -2961,7 +2961,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -2986,7 +2986,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -3031,7 +3031,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -3056,7 +3056,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -3101,7 +3101,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -3116,34 +3116,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -3155,15 +3155,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -3211,7 +3211,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -3225,7 +3225,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -3239,7 +3239,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -3253,7 +3253,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -3266,22 +3266,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -3294,22 +3294,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -3322,22 +3322,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -3350,22 +3350,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -3394,7 +3394,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -3439,7 +3439,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -3464,7 +3464,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -3509,7 +3509,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -3534,7 +3534,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -3579,7 +3579,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -3604,7 +3604,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -3649,7 +3649,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -3664,34 +3664,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -3703,15 +3703,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -3759,7 +3759,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -3773,7 +3773,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -3787,7 +3787,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -3801,7 +3801,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -3814,22 +3814,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -3842,22 +3842,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -3870,22 +3870,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -3898,22 +3898,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -3942,7 +3942,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -3987,7 +3987,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -4012,7 +4012,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -4057,7 +4057,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -4082,7 +4082,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -4127,7 +4127,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -4152,7 +4152,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -4197,7 +4197,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -4212,34 +4212,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -4251,15 +4251,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -4307,7 +4307,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -4321,7 +4321,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -4335,7 +4335,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -4349,7 +4349,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -4362,22 +4362,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -4390,22 +4390,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -4418,22 +4418,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -4446,22 +4446,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -4490,7 +4490,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -4535,7 +4535,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -4560,7 +4560,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -4605,7 +4605,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -4630,7 +4630,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -4675,7 +4675,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -4700,7 +4700,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -4745,7 +4745,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -4760,34 +4760,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -4799,15 +4799,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -4855,7 +4855,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -4869,7 +4869,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -4883,7 +4883,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -4897,7 +4897,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -4910,22 +4910,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -4938,22 +4938,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -4966,22 +4966,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -4994,22 +4994,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -5038,7 +5038,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -5083,7 +5083,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -5108,7 +5108,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -5153,7 +5153,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -5178,7 +5178,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -5223,7 +5223,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -5248,7 +5248,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -5293,7 +5293,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -5308,34 +5308,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
@@ -5347,15 +5347,15 @@
       <self_collide>false</self_collide>
       <link name="base_link">
         <inertial>
-          <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
-          <mass>0.065960</mass>
+          <pose relative_to="base_link">0.000608 -0.000028 0.002775 0 0 0</pose>
+          <mass>0.057979</mass>
           <inertia>
-            <ixx>4.180361327e-05</ixx>
-            <ixy>1.862021352e-09</ixy>
-            <ixz>-2.691248212e-07</ixz>
-            <iyy>4.688954663e-05</iyy>
-            <iyz>3.308504589e-09</iyz>
-            <izz>8.263256724e-05</izz>
+            <ixx>3.827235934e-05</ixx>
+            <ixy>1.617681963e-09</ixy>
+            <ixz>-2.889472632e-07</ixz>
+            <iyy>4.540309672e-05</iyy>
+            <iyz>4.041928837e-09</iyz>
+            <izz>7.793532390e-05</izz>
           </inertia>
         </inertial>
         <collision name="foot_0_col">
@@ -5403,7 +5403,7 @@
           </geometry>
         </collision>
         <visual name="chassis_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/chassis.stl</uri>
@@ -5417,7 +5417,7 @@
           </material>
         </visual>
         <visual name="esp32_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.010500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/esp32_s3_devkit.stl</uri>
@@ -5431,7 +5431,7 @@
           </material>
         </visual>
         <visual name="mpu6050_vis">
-          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 0.004500 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/mpu6050_gy521.stl</uri>
@@ -5445,7 +5445,7 @@
           </material>
         </visual>
         <visual name="battery_vis">
-          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0</pose>
+          <pose relative_to="base_link">0.000000 0.000000 -0.005000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/lipo_battery_1s.stl</uri>
@@ -5458,22 +5458,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fl_vis">
-          <pose relative_to="base_link">0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fl_vis">
+          <pose relative_to="base_link">0.011500 0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fl_vis">
-          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fl_cw.stl</uri>
@@ -5486,22 +5486,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_fr_vis">
-          <pose relative_to="base_link">0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_fr_vis">
+          <pose relative_to="base_link">0.011500 -0.019500 0.002500 0 0 0.000000</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_fr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_fr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_fr_vis">
-          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_fr_ccw.stl</uri>
@@ -5514,22 +5514,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rl_vis">
-          <pose relative_to="base_link">-0.011600 0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rl_vis">
+          <pose relative_to="base_link">-0.011500 0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rl.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rl.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rl_vis">
-          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rl_ccw.stl</uri>
@@ -5542,22 +5542,22 @@
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
-        <visual name="bjt_rr_vis">
-          <pose relative_to="base_link">-0.011600 -0.019800 0.003000 0 0 0</pose>
+        <visual name="bd135_rr_vis">
+          <pose relative_to="base_link">-0.011500 -0.019500 0.002500 0 0 3.141593</pose>
           <geometry>
             <mesh>
-              <uri>model://esp32_s3_drone/meshes/bjt_rr.stl</uri>
+              <uri>model://esp32_s3_drone/meshes/bd135_rr.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
           <material>
-            <ambient>0.060 0.330 0.165 1.000</ambient>
-            <diffuse>0.080 0.440 0.220 1.000</diffuse>
+            <ambient>0.105 0.105 0.128 1.000</ambient>
+            <diffuse>0.140 0.140 0.170 1.000</diffuse>
             <specular>0.25 0.25 0.25 1.0</specular>
           </material>
         </visual>
         <visual name="motor_rr_vis">
-          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0</pose>
+          <pose relative_to="base_link">-0.042000 -0.042000 -0.004000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/motor_rr_cw.stl</uri>
@@ -5586,7 +5586,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fl_vis">
-          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fl_cw.stl</uri>
@@ -5631,7 +5631,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>0</actuator_number>
@@ -5656,7 +5656,7 @@
           </inertia>
         </inertial>
         <visual name="prop_fr_vis">
-          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_fr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_fr_ccw.stl</uri>
@@ -5701,7 +5701,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>1</actuator_number>
@@ -5726,7 +5726,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rl_vis">
-          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rl_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rl_ccw.stl</uri>
@@ -5771,7 +5771,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>2</actuator_number>
@@ -5796,7 +5796,7 @@
           </inertia>
         </inertial>
         <visual name="prop_rr_vis">
-          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0</pose>
+          <pose relative_to="prop_rr_link">0.000000 0.000000 0.000000 0 0 0.000000</pose>
           <geometry>
             <mesh>
               <uri>model://esp32_s3_drone/meshes/prop_rr_cw.stl</uri>
@@ -5841,7 +5841,7 @@
         <timeConstantUp>0.0125</timeConstantUp>
         <timeConstantDown>0.025</timeConstantDown>
         <maxRotVelocity>2500.0</maxRotVelocity>
-        <motorConstant>5.500000e-08</motorConstant>
+        <motorConstant>5.000000e-08</motorConstant>
         <momentConstant>0.01</momentConstant>
         <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
         <actuator_number>3</actuator_number>
@@ -5856,34 +5856,34 @@
         <commandSubTopic>cmd_vel</commandSubTopic>
         <enableSubTopic>enable</enableSubTopic>
         <comLinkName>base_link</comLinkName>
-        <velocityGain>0.14907 0.14907 0.20328</velocityGain>
-        <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
-        <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
+        <velocityGain>0.13151 0.13151 0.17934</velocityGain>
+        <attitudeGain>0.004194 0.004937 0.003046</attitudeGain>
+        <angularRateGain>0.000755 0.000889 0.000914</angularRateGain>
         <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
         <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
         <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
         <rotorConfiguration>
           <rotor>
             <jointName>rotor_fl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_fr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rl_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>1</direction>
           </rotor>
           <rotor>
             <jointName>rotor_rr_joint</jointName>
-            <forceConstant>5.500000e-08</forceConstant>
+            <forceConstant>5.000000e-08</forceConstant>
             <momentConstant>0.01</momentConstant>
             <direction>-1</direction>
           </rotor>

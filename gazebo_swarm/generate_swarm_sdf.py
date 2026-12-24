@@ -37,7 +37,7 @@ WORLD_NAME = "esp32_swarm_10"
 NUM_DRONES = 10
 
 # Motor physics parameters (1S 720 7x20mm coreless brushed motor + 55 mm micro prop)
-MOTOR_CONSTANT = 5.5e-8       # N / (rad/s)^2  -> hover ~1736 rad/s (0.166 N/motor), max ~0.344 N/motor
+MOTOR_CONSTANT = 5.0e-8       # N / (rad/s)^2  -> hover ~1712 rad/s (0.147 N/motor), max ~0.313 N/motor
 MOMENT_CONSTANT = 0.010       # m  (yaw drag torque / thrust)
 MAX_ROT_VELOCITY = 2500.0     # rad/s (~24,000 RPM loaded)
 ROTOR_SLOWDOWN_SIM = 25.0     # physics visual speed <= 100 rad/s (no aliasing at 2-4 ms step)
@@ -108,7 +108,7 @@ MATS = {
     "esp32":       (0.10, 0.14, 0.22, 1.0),
     "mpu6050":     (0.08, 0.30, 0.68, 1.0),
     "battery":     (0.76, 0.78, 0.81, 1.0),
-    "bjt":         (0.08, 0.44, 0.22, 1.0),
+    "bd135":       (0.14, 0.14, 0.17, 1.0),
     "motor_cw":    (0.78, 0.24, 0.22, 1.0),
     "motor_ccw":   (0.32, 0.36, 0.42, 1.0),
     "prop_front":  (0.95, 0.42, 0.08, 1.0),
@@ -146,7 +146,7 @@ def compute_composite_inertial(meta):
         ("lipo_battery_1s", np.array(meta["components"]["lipo_battery_1s"]["xyz_m"])),
     ]
     for ch in ("fl", "fr", "rl", "rr"):
-        k = f"bjt_{ch}"
+        k = f"bd135_{ch}"
         items.append((k, np.array(meta["components"][k]["xyz_m"])))
         mk = meta["motors"][ch]["name"]
         items.append((mk, np.array(meta["motors"][ch]["motor_xyz_m"])))
@@ -182,9 +182,9 @@ def compute_composite_inertial(meta):
     return m_base, com_base, I_base, m_tot, com_tot, I_tot, kv, kR, kw
 
 
-def add_mesh_visual(link, name, mesh_file, xyz, rgba):
+def add_mesh_visual(link, name, mesh_file, xyz, rgba, yaw_rad=0.0):
     vis = ET.SubElement(link, "visual", {"name": name})
-    ET.SubElement(vis, "pose", {"relative_to": link.attrib["name"]}).text = f"{fmt(xyz, 6)} 0 0 0"
+    ET.SubElement(vis, "pose", {"relative_to": link.attrib["name"]}).text = f"{fmt(xyz, 6)} 0 0 {yaw_rad:.6f}"
     geom = ET.SubElement(vis, "geometry")
     mesh = ET.SubElement(geom, "mesh")
     ET.SubElement(mesh, "uri").text = f"model://esp32_s3_drone/meshes/{mesh_file}"
@@ -238,8 +238,9 @@ def build_drone_model_element(meta, comp, model_name, robot_ns, spawn_pose, is_l
     add_mesh_visual(base, "mpu6050_vis", "mpu6050_gy521.stl", meta["components"]["mpu6050_gy521"]["xyz_m"], MATS["mpu6050"])
     add_mesh_visual(base, "battery_vis", "lipo_battery_1s.stl", meta["components"]["lipo_battery_1s"]["xyz_m"], MATS["battery"])
     for ch in ("fl", "fr", "rl", "rr"):
-        mk = f"bjt_{ch}"
-        add_mesh_visual(base, f"{mk}_vis", f"{mk}.stl", meta["components"][mk]["xyz_m"], MATS["bjt"])
+        mk = f"bd135_{ch}"
+        yaw_rad = float(np.radians(meta["components"][mk].get("yaw_deg", 0.0)))
+        add_mesh_visual(base, f"{mk}_vis", f"{mk}.stl", meta["components"][mk]["xyz_m"], MATS["bd135"], yaw_rad=yaw_rad)
         m = meta["motors"][ch]
         m_rgba = MATS["motor_cw"] if m["spin"] == "cw" else MATS["motor_ccw"]
         add_mesh_visual(base, f"motor_{ch}_vis", f"{m['name']}.stl", m["motor_xyz_m"], m_rgba)
@@ -418,7 +419,7 @@ def main():
     auth = ET.SubElement(mc, "author")
     ET.SubElement(auth, "name").text = "Adam"
     ET.SubElement(mc, "description").text = (
-        "ESP32-S3 N16R8 micro quadcopter (67.8 g, 118.8 mm wheelbase, 720 7x20mm motors, BD135/SS8050 drivers, FL/RR=CW, FR/RL=CCW) "
+        "ESP32-S3 N16R8 micro quadcopter (59.8 g, 118.8 mm wheelbase, 720 7x20mm motors, bare BD135 TO-126 transistors, FL/RR=CW, FR/RL=CCW) "
         "with Gazebo Harmonic MulticopterMotorModel + MulticopterVelocityControl."
     )
     write_xml(mc, MODEL_DIR / "model.config")

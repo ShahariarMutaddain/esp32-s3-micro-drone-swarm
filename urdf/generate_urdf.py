@@ -9,10 +9,10 @@ Kinematic tree:
           ├── mpu6050_link (fixed)
           │     └── imu_link (fixed, QFN-24 sensor chip center)
           ├── battery_link (fixed)
-          ├── bjt_fl_link (fixed)
-          ├── bjt_fr_link (fixed)
-          ├── bjt_rl_link (fixed)
-          ├── bjt_rr_link (fixed)
+          ├── bd135_fl_link (fixed)
+          ├── bd135_fr_link (fixed)
+          ├── bd135_rl_link (fixed)
+          ├── bd135_rr_link (fixed)
           ├── motor_fl_link (fixed) ──► prop_fl_link (continuous, axis 0 0 -1, CW)
           ├── motor_fr_link (fixed) ──► prop_fr_link (continuous, axis 0 0  1, CCW)
           ├── motor_rl_link (fixed) ──► prop_rl_link (continuous, axis 0 0  1, CCW)
@@ -34,7 +34,7 @@ COLORS = {
     "esp32_s3_devkit": (0.12, 0.16, 0.24, 1.0),
     "mpu6050_gy521": (0.08, 0.30, 0.68, 1.0),
     "lipo_battery_1s": (0.76, 0.78, 0.81, 1.0),
-    "bjt": (0.08, 0.44, 0.22, 1.0),
+    "bd135": (0.14, 0.14, 0.17, 1.0),
     "motor_cw": (0.76, 0.24, 0.22, 1.0),
     "motor_ccw": (0.34, 0.38, 0.44, 1.0),
     "prop_front": (0.95, 0.42, 0.08, 1.0),
@@ -211,16 +211,18 @@ def main():
         xyz=meta["components"]["lipo_battery_1s"]["xyz_m"],
     )
 
-    # 4x Low-Side NPN BJT transistor driver channel modules (BD139 + SS8050/2N2222A)
+    # 4x standalone bare BD135 (TO-126) NPN transistors (rear rotated 180 deg so leads point outward)
+    import math
     for ch in ("fl", "fr", "rl", "rr"):
-        key = f"bjt_{ch}"
+        key = f"bd135_{ch}"
+        yaw_rad = math.radians(meta["components"][key].get("yaw_deg", 0.0))
         add_mesh_link(
             robot,
             f"{key}_link",
             f"{key}.stl",
-            "bjt",
+            "bd135",
             inertials[key],
-            collision_prim=("box", {"size": "0.0176 0.0106 0.0074"}, (0.0, 0.0, 0.0037)),
+            collision_prim=("box", {"size": "0.0108 0.0078 0.0030"}, (0.0, 0.0, 0.0015)),
         )
         add_fixed_joint(
             robot,
@@ -228,6 +230,7 @@ def main():
             "chassis_link",
             f"{key}_link",
             xyz=meta["components"][key]["xyz_m"],
+            rpy=(0.0, 0.0, yaw_rad),
         )
 
     # 4x 720 (7x20mm) Coreless motors & 4x controllable CW/CCW propeller joints
