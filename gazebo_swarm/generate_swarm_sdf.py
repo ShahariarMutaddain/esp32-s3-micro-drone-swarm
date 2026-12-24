@@ -36,11 +36,11 @@ WORLD_DIR = OUT_DIR / "worlds"
 WORLD_NAME = "esp32_swarm_10"
 NUM_DRONES = 10
 
-# Motor physics parameters (1S 8520 coreless brushed motor + 55 mm micro prop)
-MOTOR_CONSTANT = 8.0e-8       # N / (rad/s)^2  -> hover ~1488 rad/s (0.177 N/motor), max ~0.387 N/motor
+# Motor physics parameters (1S 720 7x20mm coreless brushed motor + 55 mm micro prop)
+MOTOR_CONSTANT = 5.5e-8       # N / (rad/s)^2  -> hover ~1736 rad/s (0.166 N/motor), max ~0.344 N/motor
 MOMENT_CONSTANT = 0.010       # m  (yaw drag torque / thrust)
-MAX_ROT_VELOCITY = 2200.0     # rad/s (~21,000 RPM)
-ROTOR_SLOWDOWN_SIM = 20.0     # physics visual speed <= 110 rad/s (no aliasing at 2-4 ms step)
+MAX_ROT_VELOCITY = 2500.0     # rad/s (~24,000 RPM loaded)
+ROTOR_SLOWDOWN_SIM = 25.0     # physics visual speed <= 100 rad/s (no aliasing at 2-4 ms step)
 TIME_CONST_UP = 0.0125        # s
 TIME_CONST_DOWN = 0.025       # s
 ROTOR_DRAG_COEFF = 8.0e-6
@@ -418,7 +418,7 @@ def main():
     auth = ET.SubElement(mc, "author")
     ET.SubElement(auth, "name").text = "Adam"
     ET.SubElement(mc, "description").text = (
-        "ESP32-S3 N16R8 micro quadcopter (72.3 g, 118.8 mm wheelbase, FL/RR=CW, FR/RL=CCW) "
+        "ESP32-S3 N16R8 micro quadcopter (67.8 g, 118.8 mm wheelbase, 720 7x20mm motors, BD135/SS8050 drivers, FL/RR=CW, FR/RL=CCW) "
         "with Gazebo Harmonic MulticopterMotorModel + MulticopterVelocityControl."
     )
     write_xml(mc, MODEL_DIR / "model.config")

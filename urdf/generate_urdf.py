@@ -107,8 +107,8 @@ def add_rotor_joint(robot, name, parent, child, xyz, axis_xyz):
     ET.SubElement(j, "child", {"link": child})
     ET.SubElement(j, "origin", {"xyz": fmt(xyz, 6), "rpy": "0 0 0"})
     ET.SubElement(j, "axis", {"xyz": " ".join(str(int(a)) for a in axis_xyz)})
-    # 8520 coreless brushed motor: ~30,000 RPM (~3140 rad/s), stall torque ~0.008 N*m
-    ET.SubElement(j, "limit", {"effort": "0.008", "velocity": "3200.0"})
+    # 720 (7x20mm) coreless brushed motor: ~45,000-48,000 RPM (~5000 rad/s), stall torque ~0.005 N*m
+    ET.SubElement(j, "limit", {"effort": "0.005", "velocity": "5000.0"})
     ET.SubElement(j, "dynamics", {"damping": "1.0e-6", "friction": "1.0e-7"})
     return j
 
@@ -230,7 +230,7 @@ def main():
             xyz=meta["components"][key]["xyz_m"],
         )
 
-    # 4x 8520 Coreless motors & 4x controllable CW/CCW propeller joints
+    # 4x 720 (7x20mm) Coreless motors & 4x controllable CW/CCW propeller joints
     for key in ("fl", "fr", "rl", "rr"):
         m = meta["motors"][key]
         motor_link = f"motor_{key}_link"
@@ -244,7 +244,7 @@ def main():
             f"{m['name']}.stl",
             motor_mat,
             inertials[m["name"]],
-            collision_prim=("cylinder", {"radius": "0.00425", "length": "0.020"}, (0.0, 0.0, 0.010)),
+            collision_prim=("cylinder", {"radius": "0.0035", "length": "0.020"}, (0.0, 0.0, 0.010)),
         )
         add_fixed_joint(
             robot,
@@ -275,7 +275,7 @@ def main():
         jn = ET.SubElement(rc, "joint", {"name": f"rotor_{key}_joint"})
         cmd = ET.SubElement(jn, "command_interface", {"name": "velocity"})
         ET.SubElement(cmd, "param", {"name": "min"}).text = "0.0"
-        ET.SubElement(cmd, "param", {"name": "max"}).text = "3200.0"
+        ET.SubElement(cmd, "param", {"name": "max"}).text = "5000.0"
         ET.SubElement(jn, "state_interface", {"name": "position"})
         ET.SubElement(jn, "state_interface", {"name": "velocity"})
 

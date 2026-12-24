@@ -4,15 +4,15 @@
     <self_collide>false</self_collide>
     <link name="base_link">
       <inertial>
-        <pose relative_to="base_link">0.000400 -0.000022 0.003572 0 0 0</pose>
-        <mass>0.075462</mass>
+        <pose relative_to="base_link">0.000458 -0.000025 0.003226 0 0 0</pose>
+        <mass>0.065960</mass>
         <inertia>
-          <ixx>5.913827188e-05</ixx>
-          <ixy>1.978299385e-09</ixy>
-          <ixz>-2.586964228e-07</ixz>
-          <iyy>6.413940157e-05</iyy>
-          <iyz>2.695822374e-09</iyz>
-          <izz>1.164566327e-04</izz>
+          <ixx>4.180361327e-05</ixx>
+          <ixy>1.862021352e-09</ixy>
+          <ixz>-2.691248212e-07</ixz>
+          <iyy>4.688954663e-05</iyy>
+          <iyz>3.308504589e-09</iyz>
+          <izz>8.263256724e-05</izz>
         </inertia>
       </inertial>
       <collision name="foot_0_col">
@@ -287,15 +287,15 @@
       <turningDirection>cw</turningDirection>
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
-      <maxRotVelocity>2200.0</maxRotVelocity>
-      <motorConstant>8.000000e-08</motorConstant>
+      <maxRotVelocity>2500.0</maxRotVelocity>
+      <motorConstant>5.500000e-08</motorConstant>
       <momentConstant>0.01</momentConstant>
       <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
       <actuator_number>0</actuator_number>
       <rotorDragCoefficient>8.000000e-06</rotorDragCoefficient>
       <rollingMomentCoefficient>1.000000e-07</rollingMomentCoefficient>
       <motorSpeedPubTopic>motor_speed/0</motorSpeedPubTopic>
-      <rotorVelocitySlowdownSim>20.0</rotorVelocitySlowdownSim>
+      <rotorVelocitySlowdownSim>25.0</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
     </plugin>
     <link name="prop_fr_link">
@@ -357,15 +357,15 @@
       <turningDirection>ccw</turningDirection>
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
-      <maxRotVelocity>2200.0</maxRotVelocity>
-      <motorConstant>8.000000e-08</motorConstant>
+      <maxRotVelocity>2500.0</maxRotVelocity>
+      <motorConstant>5.500000e-08</motorConstant>
       <momentConstant>0.01</momentConstant>
       <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
       <actuator_number>1</actuator_number>
       <rotorDragCoefficient>8.000000e-06</rotorDragCoefficient>
       <rollingMomentCoefficient>1.000000e-07</rollingMomentCoefficient>
       <motorSpeedPubTopic>motor_speed/1</motorSpeedPubTopic>
-      <rotorVelocitySlowdownSim>20.0</rotorVelocitySlowdownSim>
+      <rotorVelocitySlowdownSim>25.0</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
     </plugin>
     <link name="prop_rl_link">
@@ -427,15 +427,15 @@
       <turningDirection>ccw</turningDirection>
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
-      <maxRotVelocity>2200.0</maxRotVelocity>
-      <motorConstant>8.000000e-08</motorConstant>
+      <maxRotVelocity>2500.0</maxRotVelocity>
+      <motorConstant>5.500000e-08</motorConstant>
       <momentConstant>0.01</momentConstant>
       <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
       <actuator_number>2</actuator_number>
       <rotorDragCoefficient>8.000000e-06</rotorDragCoefficient>
       <rollingMomentCoefficient>1.000000e-07</rollingMomentCoefficient>
       <motorSpeedPubTopic>motor_speed/2</motorSpeedPubTopic>
-      <rotorVelocitySlowdownSim>20.0</rotorVelocitySlowdownSim>
+      <rotorVelocitySlowdownSim>25.0</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
     </plugin>
     <link name="prop_rr_link">
@@ -497,15 +497,15 @@
       <turningDirection>cw</turningDirection>
       <timeConstantUp>0.0125</timeConstantUp>
       <timeConstantDown>0.025</timeConstantDown>
-      <maxRotVelocity>2200.0</maxRotVelocity>
-      <motorConstant>8.000000e-08</motorConstant>
+      <maxRotVelocity>2500.0</maxRotVelocity>
+      <motorConstant>5.500000e-08</motorConstant>
       <momentConstant>0.01</momentConstant>
       <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
       <actuator_number>3</actuator_number>
       <rotorDragCoefficient>8.000000e-06</rotorDragCoefficient>
       <rollingMomentCoefficient>1.000000e-07</rollingMomentCoefficient>
       <motorSpeedPubTopic>motor_speed/3</motorSpeedPubTopic>
-      <rotorVelocitySlowdownSim>20.0</rotorVelocitySlowdownSim>
+      <rotorVelocitySlowdownSim>25.0</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
     </plugin>
     <plugin filename="gz-sim-multicopter-control-system" name="gz::sim::systems::MulticopterVelocityControl">
@@ -513,34 +513,34 @@
       <commandSubTopic>cmd_vel</commandSubTopic>
       <enableSubTopic>enable</enableSubTopic>
       <comLinkName>base_link</comLinkName>
-      <velocityGain>0.16998 0.16998 0.23178</velocityGain>
-      <attitudeGain>0.006276 0.006807 0.004432</attitudeGain>
-      <angularRateGain>0.001130 0.001225 0.001330</angularRateGain>
+      <velocityGain>0.14907 0.14907 0.20328</velocityGain>
+      <attitudeGain>0.004544 0.005083 0.003215</attitudeGain>
+      <angularRateGain>0.000818 0.000915 0.000964</angularRateGain>
       <maximumLinearAcceleration>4.0 4.0 5.0</maximumLinearAcceleration>
       <maximumLinearVelocity>3.0 3.0 2.0</maximumLinearVelocity>
       <maximumAngularVelocity>4.0 4.0 3.0</maximumAngularVelocity>
       <rotorConfiguration>
         <rotor>
           <jointName>rotor_fl_joint</jointName>
-          <forceConstant>8.000000e-08</forceConstant>
+          <forceConstant>5.500000e-08</forceConstant>
           <momentConstant>0.01</momentConstant>
           <direction>-1</direction>
         </rotor>
         <rotor>
           <jointName>rotor_fr_joint</jointName>
-          <forceConstant>8.000000e-08</forceConstant>
+          <forceConstant>5.500000e-08</forceConstant>
           <momentConstant>0.01</momentConstant>
           <direction>1</direction>
         </rotor>
         <rotor>
           <jointName>rotor_rl_joint</jointName>
-          <forceConstant>8.000000e-08</forceConstant>
+          <forceConstant>5.500000e-08</forceConstant>
           <momentConstant>0.01</momentConstant>
           <direction>1</direction>
         </rotor>
         <rotor>
           <jointName>rotor_rr_joint</jointName>
-          <forceConstant>8.000000e-08</forceConstant>
+          <forceConstant>5.500000e-08</forceConstant>
           <momentConstant>0.01</momentConstant>
           <direction>-1</direction>
         </rotor>

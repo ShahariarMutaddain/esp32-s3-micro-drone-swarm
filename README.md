@@ -1,6 +1,6 @@
 # ESP32-S3 Micro Quadcopter & 10-Drone Gazebo Swarm
 
-Compact **118.8 mm** True-X micro quadcopter powered by an **ESP32-S3-DevKitC-1 (N16R8)**, **MPU6050 (GY-521)** IMU, **1S 600 mAh LiPo**, **four 8520 coreless brushed motors** (matched CW/CCW), and **four NPN BJT Darlington driver modules (BD139 TO-126 + SS8050/2N2222A TO-92)**.
+Compact **118.8 mm** True-X micro quadcopter powered by an **ESP32-S3-DevKitC-1 (N16R8)**, **MPU6050 (GY-521)** IMU, **1S 600 mAh LiPo**, **four 720 (7×20 mm) coreless brushed motors** (matched CW/CCW, 55 mm props), and **four NPN BJT Darlington driver modules (BD135 TO-126 + SS8050/2N2222A TO-92)**.
 
 Includes:
 - Individual movable **STEP files** for every component + standalone **chassis STEP** + colored multi-body **assembly STEP** (0 interferences across 165 solids)
@@ -9,7 +9,7 @@ Includes:
 
 ![ESP32-S3 Micro Quadcopter Assembly](images/asm_iso_bjt_v2.png)
 
-| Bare Chassis (Widened BJT Bays) | BD139 (TO-126) + SS8050 (TO-92) Driver Module |
+| Bare Chassis (Ø7.18 mm Pods + BJT Bays) | BD135 (TO-126) + SS8050 (TO-92) Driver Module |
 |---|---|
 | ![Bare Chassis](images/chassis_iso_bjt.png) | ![BJT Driver Module](images/bjt_ch1_iso_v2.png) |
 
@@ -22,9 +22,9 @@ esp32-s3-micro-drone-swarm/
 ├── cad/
 │   ├── build_drone.py              # Parametric build123d source generator
 │   ├── cad_metadata.json           # Single-source-of-truth poses, masses, inertias
-│   └── step/                       # 16 individual movable STEPs + chassis.step + assembly STEP
+│   └── step/                       # 16 individual movable STEPs + chassis.step + assembly STEP (.zip)
 ├── urdf/
-│   ├── esp32_s3_drone.urdf         # Validated URDF (FL/RR=CW, FR/RL=CCW, 77.26 g)
+│   ├── esp32_s3_drone.urdf         # Validated URDF (FL/RR=CW, FR/RL=CCW, 67.76 g)
 │   ├── generate_urdf.py            # Generates URDF from cad_metadata.json
 │   ├── validate_urdf.py            # Structural, inertial, mesh, and rotor-axis validator
 │   └── meshes/                     # 16 meter-scaled STL meshes (scale="1 1 1")
@@ -51,23 +51,24 @@ esp32-s3-micro-drone-swarm/
 
 Each propeller blade is physically twisted to match its assigned spin direction so thrust always acts toward `+Z` (upward). Note that inside Gazebo Harmonic SDF, all four rotor joints use `axis=(0 0 1)` per the `gz-sim8` `MulticopterVelocityControl` + `MulticopterMotorModel` sign contract, while `turningDirection` (`cw`/`ccw`) and `direction` (`-1`/`+1`) spin CW rotors negatively around `+Z` and generate positive `+Z` lift.
 
-### Mass Budget (Modeled AUW: 77.26 g)
+### Mass Budget (Modeled AUW: 67.76 g)
 | Component | Qty | Mass Each (g) | Subtotal (g) |
 |---|---:|---:|---:|
-| Chassis (solid PLA @ 1.24 g/cm³) | 1 | 18.76 | 18.76 |
+| Chassis (solid PLA @ 1.24 g/cm³) | 1 | 18.06 | 18.06 |
 | ESP32-S3-DevKitC-1 N16R8 | 1 | 10.50 | 10.50 |
 | MPU6050 (GY-521) | 1 | 2.10 | 2.10 |
-| BD139 + SS8050 BJT Driver Channel | 4 | 2.20 | 8.80 |
+| BD135 + SS8050 BJT Driver Channel | 4 | 2.20 | 8.80 |
 | 1S 600 mAh LiPo Battery | 1 | 14.50 | 14.50 |
-| 8520 Coreless Brushed Motor | 4 | 5.20 | 20.80 |
+| 720 (7×20 mm) Coreless Brushed Motor | 4 | 3.00 | 12.00 |
 | 55 mm Twisted Propeller | 4 | 0.45 | 1.80 |
-| **Total** | | | **77.26 g** |
+| **Total** | | | **67.76 g** |
 
 ---
 
-## Hardware Notes & BJT Caveat
+## Hardware Notes & BD135 + 720 Caveat
 - **ESP32-S3 N16R8 pins**: Avoid **GPIO 35, 36, and 37** (reserved for internal Octal PSRAM). Suggested mapping: PWM drivers on **GPIO 4 (FL), 5 (FR), 6 (RL), 7 (RR)**; MPU6050 I2C on **GPIO 8 (SDA), 9 (SCL)**.
-- **BJT vs MOSFET note**: BD139 and SS8050 are rated for **1.5 A** continuous collector current (2N2222A is 0.6-0.8 A), whereas 8520 coreless brushed motors peak at **3-5 A** on startup/stall and drop ~0.5 V+ in `V_CE(sat)` (more in a Darlington pair) on a 3.7 V 1S battery. Each CAD module pairs a TO-92 pre-driver (SS8050/2N2222A) feeding the TO-126 BD139 so the ESP32-S3 GPIO stays safe, though full-throttle flight runs noticeably cooler and stronger with logic-level N-MOSFETs (e.g., AO3400 or IRLML2502).
+- **BD135 vs MOSFET note**: **BD135** (`45 V V_CEO`, `1.5 A I_C`, `12.5 W`, TO-126) shares the same physical package as BD139 and drops ~0.5 V in `V_CE(sat)` (closer to 0.8-1.1 V in a Darlington pair) off a 3.7 V 1S cell. Each module pairs a TO-92 pre-driver (SS8050/2N2222A) feeding the BD135 so the ESP32-S3 GPIO stays safe.
+- **720 (7×20 mm) thrust margin**: 720 motors are lighter (~3 g vs ~5.2 g for 8520) and great for ~30-50 g tiny quads, so at ~60-68 g AUW (especially with BJT voltage drop) keep the real build as light as possible (35% infill chassis ≈ 10 g, lighter 300-400 mAh 1S LiPo, trimmed headers) for confident lift-off. For extra thrust headroom, logic-level N-MOSFETs (AO3400/IRLML2502) and/or 8520 motors give noticeably higher margin.
 
 ---
 

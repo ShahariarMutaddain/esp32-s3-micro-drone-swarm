@@ -96,21 +96,21 @@ ARM_WIDTH = 6.8
 ARM_RIB_W = 2.8
 ARM_RIB_H = 2.2
 
-# 8520 Coreless brushed motor
-MOTOR_D = 8.5
+# 720 (7x20 mm) Coreless brushed motor (e.g., RoboticsBD 7x20mm 48,000 RPM)
+MOTOR_D = 7.0
 MOTOR_R = MOTOR_D / 2.0
 MOTOR_H = 20.0
 MOTOR_Z_BOT = -4.0
 MOTOR_Z_TOP = MOTOR_Z_BOT + MOTOR_H  # 16.0 mm
 SHAFT_D = 1.0
-SHAFT_H = 5.2
+SHAFT_H = 5.0
 
-# Motor pod on chassis
-POD_ID = 8.68       # slight slide/pinch fit clearance over 8.50 mm motor
-POD_OD = 12.2
+# Motor pod on chassis (sized for Ø7.0 mm 720 coreless can)
+POD_ID = 7.18       # slight slide/pinch fit clearance over 7.00 mm motor
+POD_OD = 10.6       # 1.71 mm wall thickness
 POD_Z_BOT = -3.5
 POD_Z_TOP = 12.5
-POD_SLIT_W = 0.9
+POD_SLIT_W = 0.85
 
 # Propeller (55 mm 2-blade twisted micro prop)
 PROP_D = 55.0
@@ -145,7 +145,7 @@ IMU_HOLE_SPAN = 15.5
 IMU_HOLE_Y = 5.4
 IMU_HOLE_D = 3.0
 
-# 4x Low-side NPN BJT Darlington driver channel modules (BD139 TO-126 + SS8050/2N2222A TO-92)
+# 4x Low-side NPN BJT Darlington driver channel modules (BD135 TO-126 + SS8050/2N2222A TO-92)
 MOS_L = 17.6
 MOS_W = 10.6
 MOS_T = 1.6
@@ -284,15 +284,15 @@ def build_chassis():
         for key, (mx, my, _spin) in MOTOR_POSITIONS.items():
             rad_out = math.atan2(my, mx)
             leg_ang = rad_out + (math.radians(38) if mx * my > 0 else math.radians(-38))
-            # Anchored strictly inside the pod outer wall (clear of inner Ø8.68 bore!)
-            top_x = mx + math.cos(leg_ang) * (POD_OD / 2.0 - 0.5)
-            top_y = my + math.sin(leg_ang) * (POD_OD / 2.0 - 0.5)
-            bot_x = mx + math.cos(leg_ang) * (POD_OD / 2.0 + 1.9)
-            bot_y = my + math.sin(leg_ang) * (POD_OD / 2.0 + 1.9)
+            # Anchored cleanly into pod outer wall (bored cleanly afterward)
+            top_x = mx + math.cos(leg_ang) * (POD_OD / 2.0 - 0.65)
+            top_y = my + math.sin(leg_ang) * (POD_OD / 2.0 - 0.65)
+            bot_x = mx + math.cos(leg_ang) * (POD_OD / 2.0 + 1.8)
+            bot_y = my + math.sin(leg_ang) * (POD_OD / 2.0 + 1.8)
 
-            with BuildSketch(Plane.XY.offset(POD_Z_BOT + 3.0)) as leg_top:
+            with BuildSketch(Plane.XY.offset(POD_Z_BOT + 3.2)) as leg_top:
                 with Locations((top_x, top_y)):
-                    RectangleRounded(2.8, 3.0, radius=0.9, rotation=math.degrees(leg_ang))
+                    RectangleRounded(2.8, 2.8, radius=0.8, rotation=math.degrees(leg_ang))
             with BuildSketch(Plane.XY.offset(GROUND_Z + 1.6)) as leg_bot:
                 with Locations((bot_x, bot_y)):
                     Circle(2.0)
@@ -682,15 +682,15 @@ def build_lipo_battery():
 
 
 # =============================================================================
-# 5. SINGLE LOW-SIDE NPN BJT TRANSISTOR DRIVER CHANNEL (BD139 + SS8050/2N2222A)
+# 5. SINGLE LOW-SIDE NPN BJT TRANSISTOR DRIVER CHANNEL (BD135 + SS8050/2N2222A)
 # =============================================================================
 
 def build_mosfet_channel(channel_name):
     """
     Compact 17.6 x 10.6 x 1.6 mm single-channel NPN BJT Darlington driver PCB:
-    - BD139 (TO-126 / SOT-32) power NPN transistor lying flat (10.8 x 7.8 x 3.0 mm,
+    - BD135 (TO-126 / SOT-32, 45V 1.5A) power NPN transistor lying flat (10.8 x 7.8 x 3.0 mm,
       Ø3.2 mm heatsink tab hole, brushed metal back-plate, 3 flat-formed leads @ 2.29 mm pitch)
-    - SS8050 / 2N2222A (TO-92) pre-driver NPN transistor (4.58 x 3.86 x 4.58 mm D-body)
+    - SS8050 / 2N2222A (TO-92) pre-driver NPN transistor (D-body on 3 wire legs)
     - SS14 / 1N5819 flyback Schottky diode
     - Base current-limiting (100-220 ohm) + pull-down (10k ohm) resistors
     - 2-pin motor output pads + 3-pin control pads (VCC, GND, PWM)
@@ -717,9 +717,9 @@ def build_mosfet_channel(channel_name):
             with Locations((hole_x, 0.0)):
                 Circle(1.6)
         extrude(amount=0.7, mode=Mode.SUBTRACT)
-    parts.append(make_colored(bd_plate.part, f"{channel_name}_bd139_tab", (0.76, 0.79, 0.82, 1.0)))
+    parts.append(make_colored(bd_plate.part, f"{channel_name}_bd135_tab", (0.76, 0.79, 0.82, 1.0)))
 
-    # BD139 (TO-126) black molded epoxy body above plate (Z in [2.0, 4.6])
+    # BD135 (TO-126) black molded epoxy body above plate (Z in [2.0, 4.6])
     with BuildPart() as bd_body:
         with BuildSketch(Plane.XY.offset(MOS_T + 0.4)):
             with Locations((bd_cx, 0.0)):
@@ -729,16 +729,16 @@ def build_mosfet_channel(channel_name):
             with Locations((hole_x, 0.0)):
                 Circle(1.6)
         extrude(amount=2.9, mode=Mode.SUBTRACT)
-    parts.append(make_colored(bd_body.part, f"{channel_name}_bd139_body", (0.12, 0.12, 0.14, 1.0)))
+    parts.append(make_colored(bd_body.part, f"{channel_name}_bd135_body", (0.12, 0.12, 0.14, 1.0)))
 
-    # 3 flat-formed tinned E-C-B leads exiting +X edge of BD139 (X in [2.8, 3.8], pitch 2.29 mm)
+    # 3 flat-formed tinned E-C-B leads exiting +X edge of BD135 (X in [2.8, 3.8], pitch 2.29 mm)
     with BuildPart() as bd_leads:
         for ly in (-2.29, 0.0, +2.29):
             with BuildSketch(Plane.XY.offset(MOS_T)):
                 with Locations((3.3, ly)):
                     Rectangle(1.0, 0.75)
             extrude(amount=0.5)
-    parts.append(make_colored(bd_leads.part, f"{channel_name}_bd139_leads", (0.78, 0.80, 0.82, 1.0)))
+    parts.append(make_colored(bd_leads.part, f"{channel_name}_bd135_leads", (0.78, 0.80, 0.82, 1.0)))
 
     # SS8050 / 2N2222A (TO-92) D-shaped pre-driver transistor (tucked cleanly inside PCB corner)
     t92_x, t92_y = 5.75, 2.00
@@ -796,14 +796,14 @@ def build_mosfet_channel(channel_name):
 
 
 # =============================================================================
-# 6. 8520 CORELESS BRUSHED MOTOR
+# 6. 720 (7x20 mm) CORELESS BRUSHED MOTOR
 # =============================================================================
 
 def build_motor_8520(label_name, spin_dir):
     """
-    8520 coreless brushed motor: Ø8.5 x 20.0 mm can, Ø1.0 x 5.2 mm output shaft.
+    720 (7x20 mm) coreless brushed motor: Ø7.0 x 20.0 mm can, Ø1.0 x 5.0 mm output shaft.
     Local frame: centered at X=0, Y=0, bottom of can at Z=0, top at Z=20.0,
-    shaft extends from Z=20.0 to Z=25.2.
+    shaft extends from Z=20.5 to Z=25.0.
     CW end-cap ring: red/blue; CCW end-cap ring: black/white.
     """
     parts = []
@@ -814,8 +814,8 @@ def build_motor_8520(label_name, spin_dir):
         extrude(amount=MOTOR_H - 1.2)
         # Bearing boss on top
         with BuildSketch(Plane.XY.offset(MOTOR_H)):
-            Circle(1.8)
-        extrude(amount=0.6)
+            Circle(1.55)
+        extrude(amount=0.5)
     parts.append(make_colored(can.part, f"{label_name}_can", (0.78, 0.80, 0.84, 1.0)))
 
     # Color-coded rear end-cap (CW = Red, CCW = Dark Slate/Black)
@@ -826,11 +826,11 @@ def build_motor_8520(label_name, spin_dir):
         extrude(amount=1.2)
     parts.append(make_colored(cap.part, f"{label_name}_endcap", cap_color))
 
-    # Steel output shaft (Ø1.0 mm, starts flush at top of bearing boss Z = MOTOR_H + 0.6)
+    # Steel output shaft (Ø1.0 mm, starts flush at top of bearing boss Z = MOTOR_H + 0.5)
     with BuildPart() as shaft:
-        with BuildSketch(Plane.XY.offset(MOTOR_H + 0.6)):
+        with BuildSketch(Plane.XY.offset(MOTOR_H + 0.5)):
             Circle(SHAFT_D / 2.0)
-        extrude(amount=SHAFT_H - 0.6)
+        extrude(amount=SHAFT_H - 0.5)
     parts.append(make_colored(shaft.part, f"{label_name}_shaft", (0.58, 0.60, 0.64, 1.0)))
 
     # Short twin lead wire stubs flush with bottom of end-cap (Z in [-2.0, 0.0])
@@ -838,15 +838,15 @@ def build_motor_8520(label_name, spin_dir):
     lead_c2 = (0.12, 0.35, 0.85, 1.0) if spin_dir == "cw" else (0.12, 0.12, 0.14, 1.0)
     with BuildPart() as w1:
         with BuildSketch(Plane.XY.offset(-2.0)):
-            with Locations((1.5, 0.0)):
-                Circle(0.5)
+            with Locations((1.3, 0.0)):
+                Circle(0.45)
         extrude(amount=2.0)
     parts.append(make_colored(w1.part, f"{label_name}_wire1", lead_c1))
 
     with BuildPart() as w2:
         with BuildSketch(Plane.XY.offset(-2.0)):
-            with Locations((-1.5, 0.0)):
-                Circle(0.5)
+            with Locations((-1.3, 0.0)):
+                Circle(0.45)
         extrude(amount=2.0)
     parts.append(make_colored(w2.part, f"{label_name}_wire2", lead_c2))
 
@@ -995,6 +995,9 @@ def export_stl_meters(shape, out_path):
 def main():
     print("Building chassis...")
     chassis = make_colored(build_chassis(), "chassis", (0.18, 0.20, 0.24, 1.0))
+    n_sol = len(chassis.solids())
+    assert n_sol == 1, f"ERROR: chassis split into {n_sol} solids! Check boolean cuts."
+    assert chassis.volume > 10000.0, f"ERROR: chassis volume unexpectedly small ({chassis.volume:.1f} mm^3)!"
 
     print("Building ESP32-S3-DevKitC-1 N16R8...")
     esp32_local = build_esp32_s3()
@@ -1011,7 +1014,7 @@ def main():
     bat_pos = (0.0, 0.0, (BAT_Z_BOT + BAT_Z_TOP) / 2.0)  # -5.0 mm
     bat_world = bat_local.moved(Pos(*bat_pos))
 
-    print("Building 4x Low-Side NPN BJT transistor driver channels (BD139 + SS8050)...")
+    print("Building 4x Low-Side NPN BJT transistor driver channels (BD135 + SS8050)...")
     mosfets_local = {}
     mosfets_world = {}
     for ch, (mx, my) in MOSFET_POSITIONS.items():
@@ -1021,7 +1024,7 @@ def main():
         mosfets_local[ch] = (name, m_loc, m_pos)
         mosfets_world[ch] = m_loc.moved(Pos(*m_pos))
 
-    print("Building 4x 8520 coreless motors (FL/RR=CW, FR/RL=CCW)...")
+    print("Building 4x 720 (7x20 mm) coreless motors (FL/RR=CW, FR/RL=CCW)...")
     motors_local = {}
     motors_world = {}
     for key, (mx, my, spin) in MOTOR_POSITIONS.items():
@@ -1100,7 +1103,7 @@ def main():
     for ch, (name, m_loc, _pos) in mosfets_local.items():
         mesh_targets.append((name, m_loc, 0.0022))
     for key, (name, mot_loc, _pos, spin) in motors_local.items():
-        mesh_targets.append((name, mot_loc, 0.0052))
+        mesh_targets.append((name, mot_loc, 0.0030))
     for key, (name, pr_loc, _pos, spin) in props_local.items():
         mesh_targets.append((name, pr_loc, 0.00045))
 
