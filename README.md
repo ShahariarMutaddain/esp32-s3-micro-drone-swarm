@@ -193,3 +193,14 @@ python3 dashboard.py
 python3 dashboard.py --sim-mode
 ```
 
+
+
+---
+
+## Lighter Skeletonized Chassis Options (`cad_lite/`)
+
+Drop-in lighter chassis options for **both** variants (originals untouched):
+- **Non-CAM (Standard)**: `16.68 g -> 8.86 g` (**-7.82 g / -46.9%** PLA) — 0 interferences, watertight STLs
+- **CAM (`OV2640`)**: `16.72 g -> 8.96 g` (**-7.75 g / -46.4%** PLA) — 0 interferences, watertight STLs
+
+See [cad_lite/README.md](cad_lite/README.md) for STEP zips, slicer-ready millimeter STLs, and FDM print notes.
