@@ -1,0 +1,18 @@
+{
+  "standard": {
+    "orig_vol_cm3": 13.451,
+    "lite_vol_cm3": 7.149,
+    "orig_mass_g": 16.68,
+    "lite_mass_g": 8.86,
+    "saved_g": 7.82,
+    "saved_pct": 46.9
+  },
+  "cam": {
+    "orig_vol_cm3": 13.481,
+    "lite_vol_cm3": 7.228,
+    "orig_mass_g": 16.72,
+    "lite_mass_g": 8.96,
+    "saved_g": 7.75,
+    "saved_pct": 46.4
+  }
+}
